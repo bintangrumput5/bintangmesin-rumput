@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bintang Store - Mesin Rumput S 8000</title>
+    <style>
+        /* CSS Sederhana untuk Tampilan */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .header {
+            background-color: #007bff; /* Biru cerah */
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        .product-info {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .product-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        .product-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        .product-details {
+            flex: 2;
+        }
+        .price-section {
+            margin: 15px 0;
+        }
+        .original-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 1.2em;
+        }
+        .discount-badge {
+            background-color: #dc3545; /* Merah */
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .final-price {
+            color: #28a745; /* Hijau */
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .unlimited-tag {
+            background-color: #ffc107; /* Kuning */
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .order-form input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Penting untuk padding */
+        }
+        .whatsapp-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #25d366; /* Hijau WhatsApp */
+            color: white;
+            text-align: center;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-top: 20px;
+            text-decoration: none; /* Hilangkan garis bawah pada link */
+        }
+        .whatsapp-button:hover {
+            background-color: #128c7e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Bintang Store ⭐</h1>
+        <p>Solusi Peralatan Kebun Terbaik Anda</p>
+    </div>
+
+    <div class="container">
+        <div class="product-info">
+            <div class="product-image">
+                <img src="https://i.ibb.co.com/twyC22Mv/481b160d3acffc1e01fc2b220db5b776-1.jpg" alt="Mesin Rumput S 8000">
+            </div>
+            <div class="product-details">
+                <h2>Mesin Rumput S 8000</h2>
+                
+                <div class="unlimited-tag">✨ Unlimited Edition</div>
+
+                <div class="price-section">
+                    <span class="original-price">IDR 9.000.000,00</span>
+                    <span class="discount-badge">DISKON 90%</span>
+                    
+                    <p class="final-price">IDR 900.000,00</p>
+                </div>
+                
+                <hr>
+
+                <h3>Deskripsi Produk</h3>
+                <p>Mesin Rumput **S 8000** adalah solusi revolusioner untuk perawatan kebun dan halaman Anda. Dirancang dengan teknologi terbaru, mesin ini menawarkan daya potong yang luar biasa, efisiensi bahan bakar yang optimal, dan desain ergonomis yang nyaman digunakan dalam waktu lama.</p>
+                <ul>
+                    <li>**Daya Mesin:** 8000 RPM, mampu memotong rumput tebal sekalipun.</li>
+                    <li>**Bahan Bakar:** Ramah lingkungan dan efisien.</li>
+                    <li>**Desain:** Ringan, anti-getaran, dan mudah dioperasikan.</li>
+                    <li>**Fitur Keamanan:** Dilengkapi pengaman otomatis saat terjadi hambatan.</li>
+                </ul>
+
+                <hr>
+                
+                <h3>Formulir Pemesanan</h3>
+                <div class="order-form">
+                    <input type="text" id="nama" placeholder="Masukkan Nama Lengkap Anda" required>
+                    <input type="text" id="alamat" placeholder="Masukkan Alamat Lengkap Pengiriman" required>
+                    
+                    <button class="whatsapp-button" onclick="kirimPesanWhatsApp()">
+                        🛒 Pesan Sekarang (Hubungi WhatsApp)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function kirimPesanWhatsApp() {
+            // Ambil nilai dari formulir
+            const nama = document.getElementById('nama').value;
+            const alamat = document.getElementById('alamat').value;
+            
+            // Nomor WhatsApp tujuan (GANTI INI DENGAN NOMOR WHATSAPP ANDA, cth: 6281234567890)
+            const noWa = '[6288740546412]'; 
+            
+            // Cek apakah nama dan alamat sudah diisi
+            if (!nama || !alamat) {
+                alert('Mohon isi Nama dan Alamat lengkap Anda sebelum memesan.');
+                return; // Hentikan fungsi jika ada yang kosong
+            }
+
+            // Detail produk
+            const produk = 'Mesin Rumput S 8000 (Unlimited Edition)';
+            const harga = 'IDR 900.000,00 (Setelah Diskon 90%)';
+
+            // Pesan yang akan dikirim (menggunakan encodeURIComponent untuk karakter khusus)
+            const pesan = `Halo Bintang Store, saya ingin memesan produk berikut:\n\n` +
+                          `*Nama Produk:* ${produk}\n` +
+                          `*Harga Akhir:* ${harga}\n` +
+                          `*Nama Pemesan:* ${nama}\n` +
+                          `*Alamat Kirim:* ${alamat}\n\n` +
+                          `Mohon diproses segera. Terima kasih.`;
+            
+            // Buat link WhatsApp
+            const whatsappUrl = `https://wa.me/${noWa}?text=${encodeURIComponent(pesan)}`;
+            
+            // Buka link di tab baru
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
